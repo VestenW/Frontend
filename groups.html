@@ -9,12 +9,9 @@
 </head>
 
 <body>
-
-    <!-- Шапка сайта -->
     <header>
         <h1>Мой сайт-визитка</h1>
 
-        <!-- Основное меню для навигации -->
         <nav aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Главная</a></li>
@@ -27,79 +24,212 @@
         </nav>
     </header>
 
-    <!-- Основное содержимое страницы -->
-    <main>
+    <main class="group-main">
         <h2>Здравствуйте! Это страница о моей группе!</h2>
 
         <p class="page-intro">
-            Здесь вы можете найти основуню информацию о моей группе.
-
+            Здесь вы можете найти основную информацию о моей группе.
         </p>
 
-        <!-- Якорная навигация по содержимому главной страницы -->
         <nav aria-label="Навигация по странице">
             <p>Навигация внутри страницы:</p>
-
             <ul>
-                <li><a href="#group">Группа</a></li>
+                <li><a href="#group">О группе</a></li>
+                <li><a href="#schedule">Расписание</a></li>
+                <li><a href="#registration">Форма регистрации</a></li>
                 <li><a href="#funfact">Факт о нашей группе</a></li>
-                <li><a href="#extra">Доп. информация</a></li>
+                <li><a href="#extra">Дополнительная информация</a></li>
             </ul>
         </nav>
 
-        <!-- Секция про группы -->
         <section id="group">
-            <h2>Группа</h2>
+            <h2>О группе</h2>
 
             <article>
-                <h3>Вот некоторые факты о моей группе: </h3>
-
-		<ul>
-			<li> <p> Нас много </p> </li>
-			<li> <p> Нам интересно учиться </p> </li>
-			<li> <p> Мы любознательные </p> </li>
-		</ul>
-
+                <h3>Некоторые факты о моей группе:</h3>
+                <ul>
+                    <li>Нас много.</li>
+                    <li>Нам интересно учиться.</li>
+                    <li>Мы любознательные.</li>
+                </ul>
             </article>
-
-            <aside id="funfact">
-                <h3>Факт о нашей группе</h3>
-
-                <p>
-                        У нашей группы ОСОБОЕ направление!
-                </p>
-
-                <p>
-                   В будущем я планирую добавить больше информации
-                   о своей группе. Например её фотографию, когда она появится.
-                </p>
-            </aside>
         </section>
 
-        <!-- Дополнительная информация -->
-        <aside id="extra">
-            <h2>Доп. информация</h2>
+        <section id="schedule">
+            <h2>Расписание занятий</h2>
 
+            <table>
+                <caption>Учебное расписание группы</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">День</th>
+                        <th scope="col">Время</th>
+                        <th scope="col">Предмет</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="rowgroup" rowspan="2">Понедельник</th>
+                        <td>08:00–9:30</td>
+                        <td>Введение во frontend-разработку</td>
+                    </tr>
+                    <tr>
+                        <td>1:00-2:00</td>
+                        <td>Отдыхаем</td>
+                    </tr>
+                    <tr>
+                        <th scope="rowgroup" rowspan="2">Среда</th>
+                        <td>08:00–9:30</td>
+                        <td>Хахатон</td>
+                    </tr>
+                    <tr>
+                        <td>08:00–9:30</td>
+                        <td>Матан</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Пятница</th>
+                        <td>08:00–19:30</td>
+                        <td>Матан2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="registration">
+            <h2>Форма регистрации</h2>
+
+            <form action="#" method="post" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>Личные данные</legend>
+
+                    <p>
+                        <label for="first-name">Имя:</label>
+                        <input
+                            type="text"
+                            id="first-name"
+                            name="first-name"
+                            required
+                            minlength="2"
+                        >
+                    </p>
+
+                    <p>
+                        <label for="last-name">Фамилия:</label>
+                        <input
+                            type="text"
+                            id="last-name"
+                            name="last-name"
+                            required
+                            minlength="2"
+                        >
+                    </p>
+
+                    <p>
+                        <label for="birth-date">Дата рождения:</label>
+                        <input
+                            type="date"
+                            id="birth-date"
+                            name="birth-date"
+                            required
+                        >
+                    </p>
+
+                    <fieldset>
+                        <legend>Пол</legend>
+                        <label>
+                            <input type="radio" name="gender" value="female" required>
+                            Женский
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="male">
+                            Мужской
+                        </label>
+                    </fieldset>
+
+                    <p>
+                        <label for="country">Страна:</label>
+                        <select id="country" name="country" required>
+                            <option value="">Выберите страну</option>
+                            <option value="russia">Россия</option>
+                            <option value="moscow">Москва</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Данные учётной записи</legend>
+
+                    <p>
+                        <label for="password">Пароль:</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            minlength="8"
+                        >
+                    </p>
+
+                    <p>
+                        <label for="password-confirm">Подтверждение пароля:</label>
+                        <input
+                            type="password"
+                            id="password-confirm"
+                            name="password-confirm"
+                            required
+                            minlength="8"
+                        >
+                    </p>
+
+                    <p>
+                        <label for="photo">Загрузить фотографию:</label>
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept="image/*"
+                        >
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label>
+                        <input type="checkbox" name="agreement" required>
+                        Я полностью согласен на обработку введённых данных
+                    </label>
+                </p>
+
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </section>
+
+        <aside id="funfact">
+            <h2>Факт о нашей группе</h2>
+            <p>У нашей группы особое направление!</p>
             <p>
-                Исходный код сайта можно посмотреть в моём
-                <a href="https://github.com/VestenW/Frontend"
-   			target="_blank"
-   			rel="noopener noreferrer">
-    			репозитории на GitHub
-		</a>
+                В будущем я планирую добавить больше информации о группе.
             </p>
         </aside>
 
-        <!-- Ссылка для возврата к началу страницы -->
-        <p>
-            <a href="#">Вернуться в начало страницы</a>
-        </p>
+        <aside id="extra">
+            <h2>Дополнительная информация</h2>
+            <p>
+                Исходный код сайта можно посмотреть в моём
+                <a
+                    href="https://github.com/VestenW/Frontend"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    репозитории на GitHub
+                </a>.
+            </p>
+        </aside>
+
+        <p><a href="#">Вернуться в начало страницы</a></p>
     </main>
 
-    <!-- Подвал сайта -->
     <footer>
         <p>&copy; 2026 Мой сайт-визитка</p>
     </footer>
-
 </body>
 </html>

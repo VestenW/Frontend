@@ -9,12 +9,9 @@
 </head>
 
 <body>
-
-    <!-- Шапка сайта -->
     <header>
         <h1>Мой сайт-визитка</h1>
 
-        <!-- Основное меню для навигации -->
         <nav aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Главная</a></li>
@@ -27,30 +24,26 @@
         </nav>
     </header>
 
-    <!-- Основное содержимое страницы -->
-    <main>
-        <h2>Здравствуйте! Это мой сайт-визитка!</h2>
+    <main class="page-content">
+        <section class="intro">
+            <h2>Здравствуйте! Это мой сайт-визитка!</h2>
+            <img class="intro-image" src="pc.jpg" alt="Компьютер">
+            <p class="page-intro">
+                Здесь вы можете найти основную информацию
+                <a href="about.html">обо мне</a> и моём сайте.
+            </p>
+        </section>
 
-        <!-- Изображение компьютера(с описанием) -->
-        <img src="pc.jpg" alt="Компьютер">
-
-        <p class="page-intro">
-            Здесь вы можете найти основуню информацию <a href="about.html">обо мне</a> и моём сайте.
-
-        </p>
-
-        <!-- Якорная навигация по содержимому главной страницы -->
         <nav aria-label="Навигация по странице">
             <p>Навигация внутри страницы:</p>
-
             <ul>
                 <li><a href="#news">Новости сайта</a></li>
                 <li><a href="#plans">Планы на будущее</a></li>
-                <li><a href="#extra">Доп. информация</a></li>
+                <li><a href="#subscribe">Подписка на новости</a></li>
+                <li><a href="#extra">Дополнительная информация</a></li>
             </ul>
         </nav>
 
-        <!-- Секция с новостями сайта -->
         <section id="news">
             <h2>Новости сайта</h2>
 
@@ -81,13 +74,33 @@
             </div>
         </section>
 
-        <!-- Дополнительная информация -->
-        <aside id="extra">
-            <h2>Доп. информация</h2>
+        <section id="subscribe" aria-labelledby="subscribe-heading">
+            <h2 id="subscribe-heading">Подписка на новости</h2>
+            <p>Оставьте email, чтобы получать новости об обновлениях сайта.</p>
 
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Данные для подписки</legend>
+
+                    <label for="subscriber-email">Электронная почта:</label>
+                    <input
+                        type="email"
+                        id="subscriber-email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="name@example.com"
+                        required
+                    >
+
+                    <button type="submit">Подписаться</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <aside id="extra">
+            <h2>Дополнительная информация</h2>
             <p>
-                Исходный код проекта можно посмотреть
-                в моём
+                Исходный код проекта можно посмотреть в моём
                 <a
                     href="https://github.com/VestenW/Frontend"
                     target="_blank"
@@ -98,16 +111,11 @@
             </p>
         </aside>
 
-        <!-- Ссылка для возврата к началу страницы -->
-        <p>
-            <a href="#">Вернуться в начало страницы</a>
-        </p>
+        <p><a href="#">Вернуться в начало страницы</a></p>
     </main>
 
-    <!-- Подвал сайта -->
     <footer>
         <p>&copy; 2026 Мой сайт-визитка</p>
     </footer>
-
 </body>
 </html>

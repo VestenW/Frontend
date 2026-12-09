@@ -37,7 +37,7 @@ footer {
 
 header {
     color: var(--color-surface);
-    background-color: var(--color-primary);
+    background: linear-gradient(120deg, var(--color-primary), #788d35);
 }
 
 header h1 {
@@ -76,6 +76,7 @@ nav ul {
 nav a {
     color: inherit;
     text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 nav a:hover,
@@ -85,6 +86,11 @@ nav a:focus {
 
 a {
     color: var(--color-accent);
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--color-primary);
 }
 
 a:visited {
@@ -145,6 +151,7 @@ main > nav {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgb(36 49 58 / 10%);
 }
 
 main > nav {
@@ -197,7 +204,7 @@ main > p:last-child {
 footer {
     color: var(--color-surface);
     text-align: center;
-    background-color: var(--color-primary);
+    background: linear-gradient(120deg, #354311, var(--color-primary));
 }
 
 footer p {
@@ -221,6 +228,8 @@ footer p {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgb(36 49 58 / 10%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 #friends .friends-cards li p {
@@ -236,9 +245,6 @@ footer p {
     border-radius: 0.25rem;
 }
 
-
-
-
 /* Страница группы для широких экранов */
 .group-main {
     grid-template-areas:
@@ -253,22 +259,6 @@ footer p {
     grid-area: group;
 }
 
-/* Телефоны */
-@media screen and (max-width: 767px) {
-    .group-main {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "heading"
-            "intro"
-            "navigation"
-            "group"
-            "extra"
-            "top";
-    }
-}
-
-
-
 /* Страница СПС */
 .sps-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -279,6 +269,8 @@ footer p {
         "layers layers"
         "components interfaces"
         "stack stack"
+        "config config"
+        "telemetry telemetry"
         "development development";
 }
 
@@ -312,11 +304,58 @@ footer p {
     grid-area: stack;
 }
 
+.sps-config {
+    grid-area: config;
+}
+
+.sps-telemetry {
+    grid-area: telemetry;
+}
+
+.sps-development {
+    grid-area: development;
+}
+
 .sps-main section {
+    min-width: 0;
     margin: 0;
 }
 
-/* Карточки архитектурных слоёв */
+/* Декоративное оформление панелей СПС */
+.sps-panel {
+    background: linear-gradient(135deg, var(--color-surface), #f3f6f8);
+    box-shadow: 0 4px 12px rgb(36 49 58 / 10%);
+    animation: panel-appear 0.6s ease-out both;
+}
+
+.sps-panel:nth-of-type(2) {
+    animation-delay: 0.08s;
+}
+
+.sps-panel:nth-of-type(3) {
+    animation-delay: 0.16s;
+}
+
+.sps-panel:nth-of-type(4) {
+    animation-delay: 0.24s;
+}
+
+.sps-panel:nth-of-type(5) {
+    animation-delay: 0.32s;
+}
+
+@keyframes panel-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .sps-card-list {
     display: flex;
     flex-wrap: wrap;
@@ -328,138 +367,26 @@ footer p {
     min-width: 0;
     margin: 0;
     padding: 1rem;
-    background-color: var(--color-background);
+    background: linear-gradient(135deg, var(--color-background), #e7eddc);
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgb(36 49 58 / 10%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .sps-card h4 {
     margin-top: 0;
 }
 
-.sps-development {
-    grid-area: development;
-}
-
-/* Планшеты: 768–1023 px */
-@media screen and (min-width: 768px) and (max-width: 1023px) {
-    header,
-    main,
-    footer {
-        padding: 1.25rem;
-    }
-
-    main {
-        width: 96%;
-        grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr);
-        gap: 1rem;
-    }
-
-    header nav ul {
-        justify-content: flex-start;
-        gap: 0.5rem 1rem;
-    }
-
-    #friends .friends-cards li {
-        flex: 1 1 180px;
-    }
-}
-
-/* Телефоны: ширина меньше 768 px */
-@media screen and (max-width: 767px) {
-    header,
-    main,
-    footer {
-        padding: 1rem;
-    }
-
-    header h1 {
-        font-size: 1.5rem;
-    }
-
-    main {
-        width: 100%;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "heading"
-            "intro"
-            "image"
-            "navigation"
-            "news"
-            "extra"
-            "top";
-        gap: 1rem;
-    }
-
-    /* Основное меню становится вертикальным */
-    header nav ul {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
-
-    header nav a {
-        display: block;
-        padding: 0.35rem 0;
-    }
-
-    section,
-    article,
-    aside,
-    main > nav {
-        padding: 1rem;
-    }
-
-    /* Карточки на телефоне располагаются в одну колонку */
-    #news .news-cards {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #friends .friends-cards {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #friends .friends-cards li {
-        width: 100%;
-        max-width: none;
-    }
-
-    /* Все блоки страницы СПС идут один за другим */
-    .sps-main {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "title"
-            "intro"
-            "overview"
-            "layers"
-            "components"
-            "interfaces"
-            "stack";
-    }
-
-    .sps-card {
-        flex-basis: 100%;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
 /* Таблицы */
 table {
+    display: block;
     width: 100%;
-    border-collapse: collapse;
     margin: 1rem 0;
+    overflow-x: auto;
+    border-collapse: collapse;
     background-color: var(--color-surface);
+    border-radius: 0.35rem;
 }
 
 caption {
@@ -487,6 +414,10 @@ tbody tr:nth-child(even) {
     background-color: var(--color-background);
 }
 
+tbody tr {
+    transition: background-color 0.3s ease;
+}
+
 tbody tr:hover {
     background-color: #e8edf0;
 }
@@ -494,16 +425,6 @@ tbody tr:hover {
 tfoot {
     font-weight: bold;
     background-color: var(--color-background);
-}
-
-/* Таблицы в узком окне можно прокручивать по горизонтали */
-section {
-    min-width: 0;
-}
-
-table {
-    display: block;
-    overflow-x: auto;
 }
 
 /* Формы */
@@ -549,6 +470,7 @@ textarea {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.35rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 textarea {
@@ -594,28 +516,43 @@ input[type="reset"] {
     width: fit-content;
     padding: 0.65rem 1rem;
     color: var(--color-surface);
-    background-color: var(--color-primary);
+    background: linear-gradient(120deg, var(--color-primary), #788d35);
     border: 1px solid var(--color-primary);
     border-radius: 0.35rem;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 button:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover {
     background-color: #354311;
+    box-shadow: 0 6px 12px rgb(70 87 23 / 25%);
+    transform: translateY(-2px);
 }
 
-/* Флажки и переключатели: не растягивать на всю ширину */
+button:active,
+input[type="submit"]:active,
+input[type="reset"]:active {
+    transform: scale(0.98);
+}
+
+/* Флажки и переключатели */
 input[type="checkbox"],
 input[type="radio"] {
     accent-color: var(--color-primary);
 }
 
 /* Статусы телеметрии */
+.row-normal .status-normal {
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
 .row-alarm {
     color: #7a1607;
     background-color: #ffe3dc;
+    animation: row-highlight 2s ease-in-out infinite;
 }
 
 .row-alarm:hover {
@@ -625,15 +562,163 @@ input[type="radio"] {
 .status-alarm {
     color: #a21b08;
     font-weight: bold;
+    animation: alarm-pulse 1.5s ease-in-out infinite;
 }
 
-.status-normal {
-    color: var(--color-primary);
-    font-weight: bold;
+@keyframes alarm-pulse {
+    0%,
+    100% {
+        text-shadow: 0 0 0 rgb(241 52 19 / 0%);
+    }
+
+    50% {
+        text-shadow: 0 0 8px rgb(241 52 19 / 45%);
+    }
 }
 
-/* На телефонах ячейки и поля получают компактные отступы */
+@keyframes row-highlight {
+    0%,
+    100% {
+        background-color: #ffe3dc;
+    }
+
+    50% {
+        background-color: #ffd3c9;
+    }
+}
+
+/* Наведение и 3D-эффект — на устройствах с курсором */
+@media (hover: hover) {
+    #news .news-cards article:hover,
+    #friends .friends-cards li:hover,
+    .sps-card:hover {
+        transform: perspective(800px) rotateY(4deg) translateY(-4px);
+        box-shadow: 0 12px 24px rgb(36 49 58 / 18%);
+    }
+
+    .sps-panel:hover {
+        transform: perspective(1000px) rotateX(1deg) translateY(-3px);
+        box-shadow: 0 12px 24px rgb(36 49 58 / 18%);
+    }
+}
+
+.sps-panel {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Планшеты: 768–1023 px */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    header,
+    main,
+    footer {
+        padding: 1.25rem;
+    }
+
+    main {
+        width: 96%;
+        grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr);
+        gap: 1rem;
+    }
+
+    header nav ul {
+        justify-content: flex-start;
+        gap: 0.5rem 1rem;
+    }
+
+    #friends .friends-cards li {
+        flex: 1 1 180px;
+    }
+}
+
+/* Телефоны */
 @media screen and (max-width: 767px) {
+    header,
+    main,
+    footer {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "heading"
+            "intro"
+            "image"
+            "navigation"
+            "news"
+            "extra"
+            "top";
+        gap: 1rem;
+    }
+
+    /* Страница группы */
+    .group-main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "heading"
+            "intro"
+            "navigation"
+            "group"
+            "extra"
+            "top";
+    }
+
+    /* Основное меню становится вертикальным */
+    header nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    header nav a {
+        display: block;
+        padding: 0.35rem 0;
+    }
+
+    section,
+    article,
+    aside,
+    main > nav {
+        padding: 1rem;
+    }
+
+    /* Карточки на телефоне располагаются в одну колонку */
+    #news .news-cards,
+    #friends .friends-cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #friends .friends-cards li {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Все блоки страницы СПС идут один за другим */
+    .sps-main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "intro"
+            "overview"
+            "layers"
+            "components"
+            "interfaces"
+            "stack"
+            "config"
+            "telemetry"
+            "development";
+    }
+
+    .sps-card {
+        flex-basis: 100%;
+    }
+
     th,
     td {
         padding: 0.55rem;
@@ -641,5 +726,20 @@ input[type="radio"] {
 
     fieldset {
         padding: 0.75rem;
+    }
+}
+
+/* Учитываем настройку пользователя на уменьшение движения */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

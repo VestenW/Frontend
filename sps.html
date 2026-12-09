@@ -31,7 +31,7 @@
             интерфейсах и технологиях распределённой ИТ-системы.
         </p>
 
-        <section class="sps-overview">
+        <section class="sps-overview sps-panel">
             <h3>Архитектурный контекст</h3>
             <p>
                 Тема посвящена управлению распределёнными ИТ-системами
@@ -43,7 +43,7 @@
             </p>
         </section>
 
-        <section class="sps-layers">
+        <section class="sps-layers sps-panel">
             <h3>Архитектурные слои</h3>
 
             <table>
@@ -75,7 +75,7 @@
             </table>
         </section>
 
-        <section class="sps-components">
+        <section class="sps-components sps-panel">
             <h3>Реестр компонентов</h3>
 
             <table>
@@ -113,7 +113,7 @@
             </table>
         </section>
 
-        <section class="sps-interfaces">
+        <section class="sps-interfaces sps-panel">
             <h3>Матрица интерфейсов</h3>
 
             <table>
@@ -152,7 +152,7 @@
             </p>
         </section>
 
-        <section class="sps-stack">
+        <section class="sps-stack sps-panel">
             <h3>Технологический стек</h3>
             <p>
                 Технологический стек — набор технологий и инструментов,
@@ -188,7 +188,7 @@
             </table>
         </section>
 
-        <section class="sps-config">
+        <section class="sps-config sps-panel">
             <h3>Форма настройки компонента</h3>
 
             <form action="#" method="post">
@@ -246,7 +246,7 @@
             </form>
         </section>
 
-        <section class="sps-telemetry">
+        <section class="sps-telemetry sps-panel">
             <h3>Панель мониторинга телеметрии</h3>
 
             <table>
@@ -261,46 +261,46 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr class="row-normal">
                         <td>10:00:01</td>
                         <td>Температура</td>
                         <td>45.2</td>
                         <td>°C</td>
-                        <td>Норма</td>
+                        <td><span class="status-normal">Норма</span></td>
                     </tr>
-                    <tr>
+                    <tr class="row-normal">
                         <td>10:00:02</td>
                         <td>Давление</td>
                         <td>101.3</td>
                         <td>кПа</td>
-                        <td>Норма</td>
+                        <td><span class="status-normal">Норма</span></td>
                     </tr>
-                    <tr>
+                    <tr class="row-normal">
                         <td>10:00:03</td>
                         <td>Напряжение</td>
                         <td>3.28</td>
                         <td>В</td>
-                        <td>Норма</td>
+                        <td><span class="status-normal">Норма</span></td>
                     </tr>
-                    <tr>
+                    <tr class="row-alarm">
                         <td>10:00:04</td>
                         <td>Температура</td>
                         <td>87.5</td>
                         <td>°C</td>
-                        <td>Тревога</td>
+                        <td><span class="status-alarm">Тревога</span></td>
                     </tr>
-                    <tr>
+                    <tr class="row-normal">
                         <td>10:00:05</td>
                         <td>Вибрация</td>
                         <td>0.02</td>
                         <td>g</td>
-                        <td>Норма</td>
+                        <td><span class="status-normal">Норма</span></td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <section class="sps-development">
+        <section class="sps-development sps-panel">
             <h3>Направления развития</h3>
             <p>
                 Развитие такой системы может включать расширение возможностей

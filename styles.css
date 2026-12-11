@@ -5,7 +5,7 @@
     --color-surface: #ffffff;
     --color-text: #24313a;
     --color-muted: #e00640;
-    --color-border: #d8e1e7;
+    --color-border: #d8e7da;
     font-size: 16px;
 }
 
@@ -76,11 +76,11 @@ nav ul {
 nav a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-nav a:hover,
-nav a:focus {
+header nav a:hover,
+header nav a:focus {
+    color: #000000;
     text-decoration: underline;
 }
 
@@ -90,12 +90,25 @@ a {
 }
 
 a:hover {
-    color: var(--color-primary);
+    color: #000;
 }
 
 a:visited {
     color: #b68132;
 }
+
+
+header nav a,
+header nav a:visited {
+    color: #b68132;
+    transition: color 0.25s ease;
+}
+
+header nav a:hover,
+header nav a:focus {
+    color: #000;
+}
+
 
 a:focus {
     outline: 2px solid var(--color-accent);

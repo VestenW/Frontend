@@ -6,6 +6,7 @@
 
     <title>Друзья</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -70,6 +71,17 @@
                     <li> <p> Кот </p>
                     <img src="cat1.jpg" alt="Кот фотография"> </li>
                 </ul>
+                <form id="friend-form">
+                    <label for="friend-name">Имя нового друга:</label>
+                    <input
+                        type="text"
+                        id="friend-name"
+                        name="friendName"
+                        required
+                        maxlength="50"
+                    >
+                    <button type="submit">Добавить друга</button>
+                </form>
             </article>
 
             <section>

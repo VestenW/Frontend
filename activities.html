@@ -6,6 +6,7 @@
 
     <title>Увлечения</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -17,7 +18,7 @@
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="about.html">Обо мне</a></li>
                 <li><a href="friends.html">Друзья</a></li>
-                <li><a href="activities.html">Увлечения</a></li>
+                <li><a href="activities.html" aria-current="page">Увлечения</a></li>
                 <li><a href="groups.html">Группа</a></li>
                 <li><a href="sps.html">СПС</a></li>
             </ul>
@@ -47,22 +48,66 @@
             <article>
                 <h3>Вот некоторые из моих увлечений:</h3>
 
-                <ul>
+                <figure class="hobby-gallery">
+                    <img
+                        id="main-hobby-image"
+                        src="football.jpg"
+                        alt="Игра в футбол"
+                    >
+                </figure>
+
+                <ul class="hobby-thumbnails">
                     <li>
                         <p>Футбол</p>
-                        <img src="football.jpg" alt="Игра в футбол">
+                        <button
+                            type="button"
+                            class="gallery-thumbnail"
+                            data-image="football.jpg"
+                            data-alt="Игра в футбол"
+                            aria-label="Показать изображение: Футбол"
+                            aria-pressed="true"
+                        >
+                            <img src="football.jpg" alt="">
+                        </button>
                     </li>
                     <li>
                         <p>Баскетбол</p>
-                        <img src="basketball.jpg" alt="Игра в баскетбол">
+                        <button
+                            type="button"
+                            class="gallery-thumbnail"
+                            data-image="basketball.jpg"
+                            data-alt="Игра в баскетбол"
+                            aria-label="Показать изображение: Баскетбол"
+                            aria-pressed="false"
+                        >
+                            <img src="basketball.jpg" alt="">
+                        </button>
                     </li>
                     <li>
                         <p>Прогулки</p>
-                        <img src="progulki.jpg" alt="Прогулка на свежем воздухе">
+                        <button
+                            type="button"
+                            class="gallery-thumbnail"
+                            data-image="progulki.jpg"
+                            data-alt="Прогулка на свежем воздухе"
+                            aria-label="Показать изображение: Прогулки"
+                            aria-pressed="false"
+                        >
+                            <img src="progulki.jpg" alt="">
+                        </button>
                     </li>
                     <li>
                         <p>Хоккей</p>
-                        <img src="hockey.jpg" alt="Игра в хоккей">
+                        <button
+                            type="button"
+                            class="gallery-thumbnail"
+                            data-image="hockey.jpg"
+                            data-alt="Игра в хоккей"
+                            aria-label="Показать изображение: Хоккей"
+                            aria-pressed="false"
+                        >
+                            <img src="hockey.jpg" alt="">
+                        </button>
                     </li>
                 </ul>
             </article>
@@ -117,8 +162,8 @@
 
                 <p>
                     Ходьба - один из лучших видов кардио!
-			        Регулярная быстрая ходьба (30-60 минут в день) значительно 
-                    улучшает работу сердечно-сосудистой системы, способствует 
+                    Регулярная быстрая ходьба (30-60 минут в день) значительно
+                    улучшает работу сердечно-сосудистой системы, способствует
                     снижению веса и снижает риск многих хронических заболеваний.
                 </p>
 

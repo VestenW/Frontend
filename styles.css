@@ -743,3 +743,9 @@ input[type="radio"] {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+
+#schedule-table[hidden] {
+    display: none !important;
+}

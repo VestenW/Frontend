@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СПС — Управление распределёнными ИТ-системами</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -18,7 +19,7 @@
                 <li><a href="friends.html">Друзья</a></li>
                 <li><a href="activities.html">Увлечения</a></li>
                 <li><a href="groups.html">Группа</a></li>
-                <li><a href="sps.html">СПС</a></li>
+                <li><a href="sps.html" aria-current="page">СПС</a></li>
             </ul>
         </nav>
     </header>
@@ -31,8 +32,8 @@
             интерфейсах и технологиях распределённой ИТ-системы.
         </p>
 
-        <section class="sps-overview sps-panel">
-            <h3>Архитектурный контекст</h3>
+        <section class="sps-overview sps-panel" aria-labelledby="overview-title">
+            <h3 id="overview-title">Архитектурный контекст</h3>
             <p>
                 Тема посвящена управлению распределёнными ИТ-системами
                 федерального масштаба. «Альт Инфраструктура» — совместная
@@ -43,10 +44,40 @@
             </p>
         </section>
 
-        <section class="sps-layers sps-panel">
-            <h3>Архитектурные слои</h3>
+        <section class="sps-layers sps-panel" aria-labelledby="layers-title">
+            <h3 id="layers-title">Архитектурные слои</h3>
 
-            <table>
+            <div class="layer-controls" role="group" aria-label="Управление архитектурными слоями">
+                <button
+                    type="button"
+                    class="layer-toggle"
+                    data-layer-toggle="management"
+                    aria-pressed="true"
+                >
+                    Управление
+                </button>
+                <button
+                    type="button"
+                    class="layer-toggle"
+                    data-layer-toggle="inventory"
+                    aria-pressed="true"
+                >
+                    Инвентаризация
+                </button>
+                <button
+                    type="button"
+                    class="layer-toggle"
+                    data-layer-toggle="monitoring"
+                    aria-pressed="true"
+                >
+                    Мониторинг
+                </button>
+                <button type="button" id="show-all-layers">
+                    Показать все слои
+                </button>
+            </div>
+
+            <table id="layers-table">
                 <caption>Слои распределённой ИТ-системы</caption>
                 <thead>
                     <tr>
@@ -56,17 +87,17 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr data-layer="management">
                         <td>Управление</td>
                         <td>Централизованное управление объектами системы</td>
                         <td>Настройка и контроль ресурсов</td>
                     </tr>
-                    <tr>
+                    <tr data-layer="inventory">
                         <td>Инвентаризация</td>
                         <td>Учёт имущества, товаров и ресурсов</td>
                         <td>Ведение реестра объектов</td>
                     </tr>
-                    <tr>
+                    <tr data-layer="monitoring">
                         <td>Мониторинг</td>
                         <td>Контроль состояния и доступности объектов</td>
                         <td>Получение показателей телеметрии</td>
@@ -75,10 +106,29 @@
             </table>
         </section>
 
-        <section class="sps-components sps-panel">
-            <h3>Реестр компонентов</h3>
+        <section class="sps-components sps-panel" aria-labelledby="components-title">
+            <h3 id="components-title">Реестр компонентов</h3>
 
-            <table>
+            <div class="component-controls">
+                <label for="component-search">Поиск компонентов:</label>
+                <input
+                    type="search"
+                    id="component-search"
+                    placeholder="Введите название, назначение или тип"
+                >
+
+                <label for="component-type-filter">Фильтр по типу:</label>
+                <select id="component-type-filter">
+                    <option value="all">Все типы</option>
+                    <option value="platform">Платформа</option>
+                    <option value="inventory">Инвентаризация</option>
+                    <option value="monitoring">Мониторинг</option>
+                </select>
+            </div>
+
+            <p id="components-result" aria-live="polite"></p>
+
+            <table id="components-table">
                 <caption>Компоненты системы и их назначение</caption>
                 <thead>
                     <tr>
@@ -88,17 +138,17 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr data-component-type="platform" data-component-id="management-platform">
                         <td>Платформа управления</td>
                         <td>Централизованное управление распределёнными объектами</td>
                         <td>«Альт Инфраструктура»</td>
                     </tr>
-                    <tr>
+                    <tr data-component-type="inventory" data-component-id="inventory-module">
                         <td>Модуль инвентаризации</td>
                         <td>Учёт оборудования, ресурсов и имущества</td>
                         <td>Подсистема учёта</td>
                     </tr>
-                    <tr>
+                    <tr data-component-type="monitoring" data-component-id="monitoring-module">
                         <td>Модуль мониторинга</td>
                         <td>Контроль состояния и доступности объектов</td>
                         <td>Подсистема мониторинга</td>
@@ -107,16 +157,34 @@
                 <tfoot>
                     <tr>
                         <td colspan="2">Всего компонентов в таблице</td>
-                        <td>3</td>
+                        <td id="components-count">3</td>
                     </tr>
                 </tfoot>
             </table>
         </section>
 
-        <section class="sps-interfaces sps-panel">
-            <h3>Матрица интерфейсов</h3>
+        <section class="sps-interfaces sps-panel" aria-labelledby="interfaces-title">
+            <h3 id="interfaces-title">Матрица интерфейсов</h3>
 
-            <table>
+            <div class="interface-controls">
+                <label for="interface-component">Выберите компонент:</label>
+                <select id="interface-component">
+                    <option value="">Все связи</option>
+                    <option value="management-platform">Платформа управления</option>
+                    <option value="inventory-module">Модуль инвентаризации</option>
+                    <option value="monitoring-module">Модуль мониторинга</option>
+                </select>
+
+                <button type="button" id="show-all-interfaces">
+                    Показать все связи
+                </button>
+            </div>
+
+            <p id="interfaces-result" aria-live="polite">
+                Показаны все связи между компонентами.
+            </p>
+
+            <table id="interfaces-table">
                 <caption>Взаимодействие компонентов системы</caption>
                 <thead>
                     <tr>
@@ -126,17 +194,17 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr data-source="management-platform" data-target="inventory-module">
                         <td>Консоль управления</td>
                         <td>Модуль инвентаризации</td>
                         <td>Просмотр и обновление сведений о ресурсах</td>
                     </tr>
-                    <tr>
+                    <tr data-source="management-platform" data-target="monitoring-module">
                         <td>Управляемый объект</td>
                         <td>Модуль мониторинга</td>
                         <td>Передача данных о состоянии объекта</td>
                     </tr>
-                    <tr>
+                    <tr data-source="monitoring-module" data-target="management-platform">
                         <td>Система мониторинга</td>
                         <td>Консоль управления</td>
                         <td>Отображение состояния и предупреждений</td>
@@ -152,8 +220,8 @@
             </p>
         </section>
 
-        <section class="sps-stack sps-panel">
-            <h3>Технологический стек</h3>
+        <section class="sps-stack sps-panel" aria-labelledby="stack-title">
+            <h3 id="stack-title">Технологический стек</h3>
             <p>
                 Технологический стек — набор технологий и инструментов,
                 используемых при создании и эксплуатации ИТ-системы.
@@ -188,10 +256,10 @@
             </table>
         </section>
 
-        <section class="sps-config sps-panel">
-            <h3>Форма настройки компонента</h3>
+        <section class="sps-config sps-panel" aria-labelledby="config-title">
+            <h3 id="config-title">Форма настройки компонента</h3>
 
-            <form action="#" method="post">
+            <form id="component-config-form" action="#" method="post">
                 <fieldset>
                     <legend>Параметры компонента</legend>
 
@@ -204,17 +272,33 @@
                             required
                             minlength="2"
                             maxlength="50"
+                            aria-describedby="component-name-error"
                         >
+                        <span
+                            class="form-error"
+                            id="component-name-error"
+                            aria-live="polite"
+                        ></span>
                     </p>
 
                     <p>
                         <label for="component-type">Тип компонента:</label>
-                        <select id="component-type" name="component-type" required>
+                        <select
+                            id="component-type"
+                            name="component-type"
+                            required
+                            aria-describedby="component-type-error"
+                        >
                             <option value="">Выберите тип</option>
                             <option value="management">Управление</option>
                             <option value="inventory">Инвентаризация</option>
                             <option value="monitoring">Мониторинг</option>
                         </select>
+                        <span
+                            class="form-error"
+                            id="component-type-error"
+                            aria-live="polite"
+                        ></span>
                     </p>
 
                     <p>
@@ -227,7 +311,13 @@
                             max="60000"
                             value="1000"
                             required
+                            aria-describedby="poll-interval-error"
                         >
+                        <span
+                            class="form-error"
+                            id="poll-interval-error"
+                            aria-live="polite"
+                        ></span>
                     </p>
 
                     <p>
@@ -242,12 +332,13 @@
                     </p>
 
                     <button type="submit">Сохранить параметры</button>
+                    <p id="config-message" role="status" aria-live="polite"></p>
                 </fieldset>
             </form>
         </section>
 
-        <section class="sps-telemetry sps-panel">
-            <h3>Панель мониторинга телеметрии</h3>
+        <section class="sps-telemetry sps-panel" aria-labelledby="telemetry-title">
+            <h3 id="telemetry-title">Панель мониторинга телеметрии</h3>
 
             <table>
                 <caption>Пример данных телеметрии</caption>
@@ -300,8 +391,8 @@
             </table>
         </section>
 
-        <section class="sps-development sps-panel">
-            <h3>Направления развития</h3>
+        <section class="sps-development sps-panel" aria-labelledby="development-title">
+            <h3 id="development-title">Направления развития</h3>
             <p>
                 Развитие такой системы может включать расширение возможностей
                 мониторинга, интеграцию с другими системами и улучшение

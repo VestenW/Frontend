@@ -6,6 +6,7 @@
 
     <title>Главная</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -32,6 +33,8 @@
                 Здесь вы можете найти основную информацию
                 <a href="about.html">обо мне</a> и моём сайте.
             </p>
+
+            <button type="button" id="greet-button">Показать приветствие</button>
         </section>
 
         <nav aria-label="Навигация по странице">
@@ -78,7 +81,7 @@
             <h2 id="subscribe-heading">Подписка на новости</h2>
             <p>Оставьте email, чтобы получать новости об обновлениях сайта.</p>
 
-            <form action="#" method="post">
+            <form id="subscribe-form" action="#" method="post" novalidate>
                 <fieldset>
                     <legend>Данные для подписки</legend>
 
@@ -90,9 +93,13 @@
                         autocomplete="email"
                         placeholder="name@example.com"
                         required
+                        aria-describedby="email-error"
                     >
 
+                    <span id="email-error" class="form-error" aria-live="polite"></span>
+
                     <button type="submit">Подписаться</button>
+                    <p id="subscribe-message" role="status" aria-live="polite"></p>
                 </fieldset>
             </form>
         </section>

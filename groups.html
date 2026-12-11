@@ -6,6 +6,7 @@
 
     <title>Группа</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -58,7 +59,20 @@
         <section id="schedule">
             <h2>Расписание занятий</h2>
 
-            <table>
+
+            <button
+                type="button"
+                id="schedule-toggle"
+                aria-expanded="true"
+                aria-controls="schedule-table"
+            >
+                Скрыть расписание
+            </button>
+
+            <label for="schedule-search">Поиск по расписанию:</label>
+            <input type="search" id="schedule-search" placeholder="Название предмета">
+
+            <table id="schedule-table">
                 <caption>Учебное расписание группы</caption>
                 <thead>
                     <tr>

@@ -6,6 +6,7 @@
 
     <title>Обо мне</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -57,14 +58,23 @@
             <article>
                 <h3>Ученик СКФУ</h3>
 
-                <p>
-                    Я, Владимир, поступил в СКФУ в 2026 году на программную инженерию.
-                </p>
+                <button
+                    type="button"
+                    id="bio-toggle"
+                    aria-expanded="false"
+                    aria-controls="bio-details"
+                >
+                    Узнать больше
+                </button>
 
-                <p>
-                    Я очень добрый человек и легко отношусь к критике:)
-                </p>
+                <div id="bio-details" hidden>
+                    <p>Я Влад.</p>
+                    <p>Поступил в СКФУ в 2026.</p>
+                    <p>Я очень добрый человек и легко отношусь к критике :)</p>
+                </div>
             </article>
+
+
             <section>
                 <h3>Мои навыки</h3>
                 <table>
